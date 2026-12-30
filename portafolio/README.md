@@ -1,13 +1,28 @@
-# React + Vite
+# Sebastian Velasco — Software Engineer & C++ Systems Portfolio
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+Live site: [https://portafolio-6dp0.onrender.com](https://portafolio-6dp0.onrender.com)
 
-Currently, two official plugins are available:
+Personal engineering portfolio built with **React 19** and **Vite**, showcasing full-stack web development, multithreaded C++ client-server architecture, and cross-platform Unreal Engine 5 multiplayer systems.
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Babel](https://babeljs.io/) for Fast Refresh
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/) for Fast Refresh
+## Featured Projects
+- **Escape and Build** — Shipped cross-platform UE5/C++ multiplayer game on [Steam](https://store.steampowered.com/app/2976230/) and [Google Play](https://play.google.com/store/apps/details?id=com.SeGuVeGa.EscapeAndBuild) with dedicated server builds and worker-threaded AI supporting 500+ concurrent agents.
+- **Multithreaded C++ Matchmaking & Lobby Server** — Custom WinSock/TCP lobby server routing concurrent players to dedicated game instances with Python test automation.
+- **Coelec Operations Platform & Legacy C++ Engine** — Internal Node.js, Express, and MySQL web app with REST APIs, authentication, and a C++ warehouse reconciliation system.
+- **EdNexus** — Decoupled React + Express/MongoDB full-stack platform with Firebase Auth token verification.
+- **Unreal Engine C++ Racing Game** — Speed-scaled downforce physics system using downward surface-normal raycasting.
 
-## Expanding the ESLint configuration
+## Tech Stack
+- **Frontend:** React 19, React Router 7, Vite, Font Awesome, Custom Responsive CSS
+- **Deployment:** Render Static Site (with SPA rewrite rules in `public/_redirects`)
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.
+## Local Development
+```bash
+npm install
+npm run start
+```
 
+## Production Build
+```bash
+npm run build
+npm run preview
+```

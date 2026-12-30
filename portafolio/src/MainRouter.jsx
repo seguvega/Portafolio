@@ -1,48 +1,39 @@
-import { Routes, Route } from "react-router-dom";
-import Layout from "./Components/Layout";
+import { Routes, Route, Navigate } from "react-router-dom";
+import Navbar from "./Components/Navbar";
+import Footer from "./Components/Footer";
 import Home from "./Components/Home";
 import AboutMe from "./Components/AboutMe";
-import Services from "./Components/Services/ListService";
-import AddService from "./Components/Services/AddService";
-import EditService from "./Components/Services/EditService";
-import ListProject from "./Components/Projects/ListProject";
-import AddProject from "./Components/Projects/AddProject";
-import EditProject from "./Components/Projects/EditProject";
-import Contact from "./Components/contacts/ListContacts";
-import AddContacts from "./Components/contacts/AddContacts";
-import EditContacts from "./Components/contacts/EditContacts";
+import ProjectsSection from "./Components/ProjectsSection";
+import ContactSection from "./Components/ContactSection";
 import NotFound from "./Components/NotFound";
-import Signin from "./Components/auth/Signin";
-import Signup from "./Components/auth/Signup";
 
-
-const MainRouter = () => 
-{
-    //The route neet to match the same format name example ./Components/contacts/EditContacts.jsx im using export default EditContacts
-    //but in /Components/Projects/AddProject.jsx im using export default ListProject
-    return(
-        <>
-        <div>
-            <Layout />
-            <Routes>
-                <Route path="/" element ={<Home />}/>
-                <Route path="/about" element ={<AboutMe />}/>
-                <Route path="/projects/list" element={<ListProject />} />
-                <Route path="/projects/add" element={<AddProject />} />
-                <Route path="/projects/edit/:id" element={<EditProject />} />
-                <Route path="/services/list" element ={<Services />}/>
-                <Route path="/services/add" element ={<AddService />}/>
-                <Route path="/services/edit/:id" element ={<EditService />}/>
-                <Route path="/contact/list" element ={<Contact />}/>
-                <Route path="/contacts/add" element ={<AddContacts />}/>
-                <Route path="/contacts/edit/:id" element ={<EditContacts />}/>
-                <Route path="/users/signin" element={<Signin />} />
-                <Route path="/users/signup" element={<Signup />} />
-                <Route path="*" element ={<NotFound />}/>
-            </Routes>
-        </div>
-        </>
-    );
-}
+const MainRouter = () => {
+  return (
+    <div className="app-shell">
+      <Navbar />
+      <main className="app-main">
+        <Routes>
+          <Route path="/" element={<Home />} />
+          <Route path="/about" element={<AboutMe />} />
+          <Route path="/projects" element={<ProjectsSection />} />
+          <Route path="/projects/list" element={<ProjectsSection />} />
+          <Route path="/skills" element={<Navigate to="/#skills" replace />} />
+          <Route
+            path="/experience"
+            element={<Navigate to="/#experience" replace />}
+          />
+          <Route
+            path="/services/list"
+            element={<Navigate to="/#skills" replace />}
+          />
+          <Route path="/contact" element={<ContactSection />} />
+          <Route path="/contact/list" element={<ContactSection />} />
+          <Route path="*" element={<NotFound />} />
+        </Routes>
+      </main>
+      <Footer />
+    </div>
+  );
+};
 
 export default MainRouter;

@@ -1,21 +1,54 @@
-import Me from '../assets/ME_B.png';
-import Resume from '../assets/Resume.pdf'
+import { PROFILE } from "../data/portfolioData";
 
-let AboutMe = () => 
-{
-    return(
-        <>
-        <h1>About Me</h1>
-        <img src={Me} className='AboutMeImg'></img>
-        <h3>Sebastian Gustavo Velasco Galarraga </h3>
-        <p>
-            I am a dedicated and adaptable game programmer with strong problem-solving skills and a passion for creating interactive experiences. I enjoy collaborating in teams, learning new technologies, and applying my C++ and Unreal Engine expertise to deliver high-quality projects.
-        </p>
-        <a href={Resume} download >
-        Download My Resume
-        </a>
-        </>
-    );
-}
+const AboutMe = () => {
+  return (
+    <section id="about" className="section">
+      <div className="container">
+        <div className="section__header">
+          <div>
+            <p className="section__eyebrow">About Me</p>
+            <h2 className="section__title">Engineer Built on Ownership</h2>
+          </div>
+        </div>
+
+        <div className="about-grid">
+          <div className="portrait-frame">
+            <img
+              src={PROFILE.portrait}
+              alt={`Portrait of ${PROFILE.name}`}
+              loading="lazy"
+            />
+          </div>
+
+          <div className="about-content">
+            <h3 className="about-content__name">{PROFILE.fullName}</h3>
+            {PROFILE.aboutParagraphs.map((paragraph) => (
+              <p key={paragraph}>{paragraph}</p>
+            ))}
+
+            <div className="resume-actions">
+              <a
+                href={PROFILE.resumes.software.file}
+                download={PROFILE.resumes.software.filename}
+                className="btn btn--primary"
+              >
+                <i className="fa-solid fa-file-pdf" />{" "}
+                {PROFILE.resumes.software.label}
+              </a>
+              <a
+                href={PROFILE.resumes.gamedev.file}
+                download={PROFILE.resumes.gamedev.filename}
+                className="btn btn--secondary"
+              >
+                <i className="fa-solid fa-gamepad" />{" "}
+                {PROFILE.resumes.gamedev.label}
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  );
+};
 
 export default AboutMe;
